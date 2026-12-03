@@ -115,10 +115,10 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
 		  # Synch up markers in founders, data, & snps.
 		  common_snps = intersect(snps$marker, rownames(founders$x))
           snps       = snps[snps$marker %in% common_snps,]
-          founders$x = founders$x[,rownames(founders$x) %in% common_snps]
-		  founders$y = founders$y[,rownames(founders$y) %in% common_snps]
-		  data$x     = data$x[,rownames(data$x) %in% common_snps]
-		  data$y     = data$y[,rownames(data$y) %in% common_snps]
+          founders$x = founders$x[,colnames(founders$x) %in% common_snps]
+		  founders$y = founders$y[,colnames(founders$y) %in% common_snps]
+		  data$x     = data$x[,colnames(data$x) %in% common_snps]
+		  data$y     = data$y[,colnames(data$y) %in% common_snps]
 			
           founders$x = founders$x[,snps$marker]
 		  founders$y = founders$y[,snps$marker]
@@ -155,10 +155,10 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
 		  # Synch up markers in founders, data, & snps.
 		  common_snps = intersect(snps$marker, rownames(founders$x))
           snps       = snps[snps$marker %in% common_snps,]
-          founders$x = founders$x[,rownames(founders$x) %in% common_snps]
-		  founders$y = founders$y[,rownames(founders$y) %in% common_snps]
-		  data$x     = data$x[,rownames(data$x) %in% common_snps]
-		  data$y     = data$y[,rownames(data$y) %in% common_snps]
+          founders$x = founders$x[,colnames(founders$x) %in% common_snps]
+		  founders$y = founders$y[,colnames(founders$y) %in% common_snps]
+		  data$x     = data$x[,colnames(data$x) %in% common_snps]
+		  data$y     = data$y[,colnames(data$y) %in% common_snps]
 			
           founders$x = founders$x[,snps$marker]
 		  founders$y = founders$y[,snps$marker]
