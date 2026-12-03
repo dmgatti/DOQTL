@@ -94,12 +94,13 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
     if(array %in% c("gigamuga", "megamuga", "muga")) { 
       founders = read.muga.data(array = array, method = method)
       snps = founders$snps
+	  snps = snps[snps$chr %in% c(1:19, 'X'),]
       if(array == "muga") {
         # Get the MUGA SNPs and subset them to keep the ones that we use for 
         # genotyping.
-        snps = snps[snps[,1] %in% muga.snps.to.keep,]
+		snps = snps[snps[,1] %in% muga.snps.to.keep,]
         snps = snps[!is.na(snps[,4]),1:4]
-	snps = snps[!is.na(snps$chr),]
+	    snps = snps[!is.na(snps$chr),]
       ### MegaMUGA ###
       } else if(array == "megamuga") {
         # Get the MUGA SNPs and subset them to keep the ones that we use for 
@@ -113,6 +114,10 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
           founders$geno = founders$geno[-remove,]
           founders$sex  = founders$sex[-remove]
           founders$code = founders$code[-remove]
+
+          # Synch up markers in founders, data, & snps.
+          founders$geno = founders$geno[snps$marker,]
+		  data$geno     = data$geno[snps$marker,]
         } else if(method == "intensity") {
           # Remove founders with too much missing data.
           remove = which(rowSums(founders$x < 0) > 1000)
@@ -122,6 +127,12 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
             founders$sex  = founders$sex[-remove]
             founders$code = founders$code[-remove]
           } # if(length(remove) > 0)
+
+		  # Synch up markers in founders, data, & snps.
+          founders$x = founders$x[snps$marker,]
+		  founders$y = founders$y[snps$marker,]
+		  data$x     = data$x[snps$marker,]
+		  data$y     = data$y[snps$marker,]
         } # else
       ### GigaMUGA ###
       } else if(array == "gigamuga") {
