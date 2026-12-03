@@ -101,6 +101,32 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
 		snps = snps[snps[,1] %in% muga.snps.to.keep,]
         snps = snps[!is.na(snps[,4]),1:4]
 	    snps = snps[!is.na(snps$chr),]
+        if(method == "allele") {
+		  # Synch up markers in founders, data, & snps.
+		  common_snps = intersect(snps$marker, rownames(founders$geno))
+          snps        = snps[snps$marker %in% common_snps,]
+          founders$geno = founders$geno[rownames(founders$geno) %in% common_snps,]
+		  data$geno     = data$geno[rownames(data$geno) %in% common_snps,]
+			
+          founders$geno = founders$geno[snps$marker,]
+		  data$geno     = data$geno[snps$marker,]
+
+		} else if(method == "intensity") {
+		  # Synch up markers in founders, data, & snps.
+		  common_snps = intersect(snps$marker, rownames(founders$x))
+          snps       = snps[snps$marker %in% common_snps,]
+          founders$x = founders$x[rownames(founders$x) %in% common_snps,]
+		  founders$y = founders$y[rownames(founders$y) %in% common_snps,]
+		  data$x     = data$x[rownames(data$x) %in% common_snps,]
+		  data$y     = data$y[rownames(data$y) %in% common_snps,]
+			
+          founders$x = founders$x[snps$marker,]
+		  founders$y = founders$y[snps$marker,]
+		  data$x     = data$x[snps$marker,]
+		  data$y     = data$y[snps$marker,]
+		} # else if(method == "intensity") 
+
+		  
       ### MegaMUGA ###
       } else if(array == "megamuga") {
         # Get the MUGA SNPs and subset them to keep the ones that we use for 
@@ -129,6 +155,13 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
           } # if(length(remove) > 0)
 
 		  # Synch up markers in founders, data, & snps.
+		  common_snps = intersect(snps$marker, rownames(founders$x))
+          snps       = snps[snps$marker %in% common_snps,]
+          founders$x = founders$x[rownames(founders$x) %in% common_snps,]
+		  founders$y = founders$y[rownames(founders$y) %in% common_snps,]
+		  data$x     = data$x[rownames(data$x) %in% common_snps,]
+		  data$y     = data$y[rownames(data$y) %in% common_snps,]
+			
           founders$x = founders$x[snps$marker,]
 		  founders$y = founders$y[snps$marker,]
 		  data$x     = data$x[snps$marker,]
