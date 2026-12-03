@@ -115,18 +115,16 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
 		  # Synch up markers in founders, data, & snps.
 		  common_snps = intersect(snps$marker, rownames(founders$x))
           snps       = snps[snps$marker %in% common_snps,]
-          founders$x = founders$x[rownames(founders$x) %in% common_snps,]
-		  founders$y = founders$y[rownames(founders$y) %in% common_snps,]
-		  data$x     = data$x[rownames(data$x) %in% common_snps,]
-		  data$y     = data$y[rownames(data$y) %in% common_snps,]
+          founders$x = founders$x[,rownames(founders$x) %in% common_snps]
+		  founders$y = founders$y[,rownames(founders$y) %in% common_snps]
+		  data$x     = data$x[,rownames(data$x) %in% common_snps]
+		  data$y     = data$y[,rownames(data$y) %in% common_snps]
 			
-          founders$x = founders$x[snps$marker,]
-		  founders$y = founders$y[snps$marker,]
-		  data$x     = data$x[snps$marker,]
-		  data$y     = data$y[snps$marker,]
+          founders$x = founders$x[,snps$marker]
+		  founders$y = founders$y[,snps$marker]
+		  data$x     = data$x[,snps$marker]
+		  data$y     = data$y[,snps$marker]
 		} # else if(method == "intensity") 
-
-		  
       ### MegaMUGA ###
       } else if(array == "megamuga") {
         # Get the MUGA SNPs and subset them to keep the ones that we use for 
@@ -157,15 +155,15 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
 		  # Synch up markers in founders, data, & snps.
 		  common_snps = intersect(snps$marker, rownames(founders$x))
           snps       = snps[snps$marker %in% common_snps,]
-          founders$x = founders$x[rownames(founders$x) %in% common_snps,]
-		  founders$y = founders$y[rownames(founders$y) %in% common_snps,]
-		  data$x     = data$x[rownames(data$x) %in% common_snps,]
-		  data$y     = data$y[rownames(data$y) %in% common_snps,]
+          founders$x = founders$x[,rownames(founders$x) %in% common_snps]
+		  founders$y = founders$y[,rownames(founders$y) %in% common_snps]
+		  data$x     = data$x[,rownames(data$x) %in% common_snps]
+		  data$y     = data$y[,rownames(data$y) %in% common_snps]
 			
-          founders$x = founders$x[snps$marker,]
-		  founders$y = founders$y[snps$marker,]
-		  data$x     = data$x[snps$marker,]
-		  data$y     = data$y[snps$marker,]
+          founders$x = founders$x[,snps$marker]
+		  founders$y = founders$y[,snps$marker]
+		  data$x     = data$x[,snps$marker]
+		  data$y     = data$y[,snps$marker]
         } # else
       ### GigaMUGA ###
       } else if(array == "gigamuga") {
@@ -173,7 +171,6 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
       } # else if(array == "gigamuga")
       founders = founders[names(founders) != "snps"]
       # Keep only the DO founders.
-print(str(founders))
       founders = keep.do.founders(founders)
       # Add the genotype states.
       states = create.genotype.states(LETTERS[1:8], sampletype)
