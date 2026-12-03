@@ -173,6 +173,7 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
       } # else if(array == "gigamuga")
       founders = founders[names(founders) != "snps"]
       # Keep only the DO founders.
+print(str(founders))
       founders = keep.do.founders(founders)
       # Add the genotype states.
       states = create.genotype.states(LETTERS[1:8], sampletype)
