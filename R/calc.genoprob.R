@@ -98,15 +98,15 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
       if(array == "muga") {
         # Get the MUGA SNPs and subset them to keep the ones that we use for 
         # genotyping.
-		snps = snps[snps[,1] %in% muga.snps.to.keep,]
-        snps = snps[!is.na(snps[,4]),1:4]
+		snps = snps[snps$marker %in% muga.snps.to.keep,]
+        snps = snps[!is.na(snps$cM),1:4]
 	    snps = snps[!is.na(snps$chr),]
       ### MegaMUGA ###
       } else if(array == "megamuga") {
         # Get the MUGA SNPs and subset them to keep the ones that we use for 
         # genotyping.
         snps = snps[snps$tier <= 2,]
-        snps = snps[!is.na(snps[,4]),1:4]
+        snps = snps[!is.na(snps$cM),1:4]
         # Remove founders with too much missing data.
         if(method == "allele") {
           # Remove founders with too much missing data.
