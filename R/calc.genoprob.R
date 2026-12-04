@@ -103,7 +103,7 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
 	    snps = snps[!is.na(snps$chr),]
         if(method == "allele") {
 		  # Synch up markers in founders, data, & snps.
-		  common_snps = intersect(snps$marker, rownames(founders$geno))
+		  common_snps = intersect(snps$marker, colnames(founders$geno))
           snps        = snps[snps$marker %in% common_snps,]
           founders$geno = founders$geno[rownames(founders$geno) %in% common_snps,]
 		  data$geno     = data$geno[rownames(data$geno) %in% common_snps,]
@@ -113,7 +113,7 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
 
 		} else if(method == "intensity") {
 		  # Synch up markers in founders, data, & snps.
-		  common_snps = intersect(snps$marker, rownames(founders$x))
+		  common_snps = intersect(snps$marker, colnames(founders$x))
           snps       = snps[snps$marker %in% common_snps,]
           founders$x = founders$x[,colnames(founders$x) %in% common_snps]
 		  founders$y = founders$y[,colnames(founders$y) %in% common_snps]
@@ -153,7 +153,7 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
           } # if(length(remove) > 0)
 
 		  # Synch up markers in founders, data, & snps.
-		  common_snps = intersect(snps$marker, rownames(founders$x))
+		  common_snps = intersect(snps$marker, colnames(founders$x))
           snps       = snps[snps$marker %in% common_snps,]
           founders$x = founders$x[,colnames(founders$x) %in% common_snps]
 		  founders$y = founders$y[,colnames(founders$y) %in% common_snps]
