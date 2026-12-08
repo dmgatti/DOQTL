@@ -345,7 +345,7 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
   data$sex = toupper(data$sex)
   founders$sex = toupper(founders$sex)
   # If chr == all, then change the chr value to the chromosomes we have.
-  if(length(chr) > 1 && chr == "all") {
+  if(length(chr) == 1 && chr == "all") {
     chr = unique(snps$chr)
   } # if(chr == "all")
   # Subset the markers to include only the chromosomes that we are running.
