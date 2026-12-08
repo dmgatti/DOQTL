@@ -455,10 +455,10 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
      rownames(data$y) = make.unique(make.names(rownames(data$y)))
      # Split up the data by chromosome.
      tmpdir = tempdir()
-     data$x = split(data.frame(t(data$x)), snps[,2])
-     data$y = split(data.frame(t(data$y)), snps[,2])
-     founders$x = split(data.frame(t(founders$x)), snps[,2])
-     founders$y = split(data.frame(t(founders$y)), snps[,2])
+     data$x = split(data.frame(t(data$x)), snps$chr)
+     data$y = split(data.frame(t(data$y)), snps$chr)
+     founders$x = split(data.frame(t(founders$x)), snps$chr)
+     founders$y = split(data.frame(t(founders$y)), snps$chr)
      data$x = lapply(data$x, function(z) { as.matrix(t(z)) })
      data$y = lapply(data$y, function(z) { as.matrix(t(z)) })
      founders$x = lapply(founders$x, function(z) { as.matrix(t(z)) })
@@ -479,15 +479,20 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
      founders$x = dir(path = tmpdir, pattern = "founders_x_chr", full.names = TRUE)
      founders$y = dir(path = tmpdir, pattern = "founders_y_chr", full.names = TRUE)    
      # Split up the SNPs and order them numerically.
-     snps.spl = split(snps, snps[,2])
+     snps.spl = split(snps, snps$chr)
      old.warn = options("warn")$warn
      options(warn = -1)
      snps.spl = snps.spl[order(as.numeric(names(snps.spl)))]
      options(warn = old.warn)
      gc()
-     calc.genoprob.intensity(data = data, chr = chr, founders = founders, 
-                             snps = snps.spl, output.dir = output.dir, 
-                             trans.prob.fxn = trans.prob.fxn, plot = plot, clust = clust)
+     calc.genoprob.intensity(data           = data, 
+							 chr            = chr, 
+							 founders       = founders, 
+                             snps           = snps.spl, 
+							 output.dir     = output.dir, 
+                             trans.prob.fxn = trans.prob.fxn, 
+							 plot           = plot, 
+							 clust          = clust)
   } # else if(method = "intensity")
   # Convert the *.genotype.probs.txt files to *.Rdata files.
   create.Rdata.files(dir(path = output.dir, pattern = "genotype.probs.txt",
