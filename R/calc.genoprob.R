@@ -355,9 +355,6 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
   data = tmp$data
   founders = tmp$founders
   snps = tmp$markers
-
-print(sapply(data, dim))
-	
   rm(tmp)
   gc()
   # Fill in any missing F1s.
