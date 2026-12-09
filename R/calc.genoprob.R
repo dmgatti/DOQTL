@@ -484,6 +484,7 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
      old.warn = options("warn")$warn
      options(warn = -1)
      snps.spl = snps.spl[order(as.numeric(names(snps.spl)))]
+	 print(sapply(snps.spl, nrow))
      options(warn = old.warn)
      gc()
      calc.genoprob.intensity(data           = data, 
