@@ -95,6 +95,7 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
       founders = read.muga.data(array = array, method = method)
       snps = founders$snps
 	  snps = snps[snps$chr %in% c(1:19, 'X'),]
+	  snps$chr = factor(snps$chr, levels = c(1:19, 'X'))
       if(array == "muga") {
         # Get the MUGA SNPs and subset them to keep the ones that we use for 
         # genotyping.
