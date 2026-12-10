@@ -66,7 +66,9 @@ get.additive = function(files, samples) {
   # Place the founder probabilities in the matrix.
   model.probs[1,,] = t(prsmth %*% mat)
   for(i in 2:length(files)) {
-    print(files[i])
+    if(i %% 100 == 0) {
+      print(files[i])
+    } # if(i %% 100 == 0)
     load(files[i]) # load in prsmth
     if(nrow(prsmth) != expected.rows) {
       stop(paste("The file", files[i], "contains", nrow(prsmth), 
