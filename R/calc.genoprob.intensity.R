@@ -149,7 +149,7 @@ calc.genoprob.intensity = function(data, chr, founders, snps, output.dir = ".",
       if(!is.null(male.r.t.means)) {
         # We don't want to pass prsmth in twice or else it will be written
         # out twice.
-        write.results(theta.rho.means = male.r.t.means, theta.rho.covars = 
+        write.results(prsmth = prsmth, theta.rho.means = male.r.t.means, theta.rho.covars = 
                       male.r.t.covars, output.dir = output.dir, chr = curr.chr, 
                       all.chr = chr, sex = "M")
       } # if(!is.null(male.r.t.means))
