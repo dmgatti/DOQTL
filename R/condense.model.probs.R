@@ -48,6 +48,7 @@ condense.model.probs = function(path = ".", write = "founder.probs.Rdata",
   } # else
   attr(model.probs, "cross") = cross
   print("Writing data...")
+  print(dim(model.probs))
   save(model.probs, file = write)
 } # condense.model.probs()
 # Helper function to get the additive model probabilities, which condenses
@@ -57,6 +58,7 @@ get.additive = function(files, samples) {
   print(files[1])
   load(files[1]) # load in prsmth
   expected.rows = nrow(prsmth)
+  print(paste('Num SNPs in prsmth:' = expected.rows))
   prsmth = as.matrix(prsmth)
   founders = sort(unique(unlist(strsplit(colnames(prsmth), split = ""))))
   model.probs = array(0, c(length(files), length(founders), nrow(prsmth)),
