@@ -221,6 +221,7 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
     # Get the DO founders from the website.
     founders = read.muga.data(array = array, method = method)
     snps = founders$snps
+	write.csv(snps, file = './snps_at_end_muga.csv', quote = FALSE)
     ### MegaMUGA ###
     if(array == "megamuga") {
       # Keep only the collaborative cross SNPs.
@@ -358,6 +359,7 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
   founders = tmp$founders
   snps = tmp$markers
   stopifnot(all(unique(snps$chr) == c(1:19, 'X')))
+  write.csv(snps, file = './snps_after_synch.csv', quote = FALSE)
   rm(tmp)
   gc()
   # Fill in any missing F1s.
@@ -482,6 +484,7 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
      founders$x = dir(path = tmpdir, pattern = "founders_x_chr", full.names = TRUE)
      founders$y = dir(path = tmpdir, pattern = "founders_y_chr", full.names = TRUE)    
      # Split up the SNPs and order them numerically.
+	 write.csv(snps, file = './snps_before_split.csv', quote = FALSE)
      snps.spl = split(snps, snps$chr)
      old.warn = options("warn")$warn
      options(warn = -1)
