@@ -102,6 +102,7 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
 		snps = snps[snps$marker %in% muga.snps.to.keep,]
         snps = snps[!is.na(snps$cM),1:4]
 	    snps = snps[!is.na(snps$chr),]
+		stopifnot(all(unique(snps$chr) == c(1:19, 'X')))
       ### MegaMUGA ###
       } else if(array == "megamuga") {
         # Get the MUGA SNPs and subset them to keep the ones that we use for 
@@ -356,6 +357,7 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
   data = tmp$data
   founders = tmp$founders
   snps = tmp$markers
+  stopifnot(all(unique(snps$chr) == c(1:19, 'X')))
   rm(tmp)
   gc()
   # Fill in any missing F1s.
