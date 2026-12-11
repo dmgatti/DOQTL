@@ -201,6 +201,7 @@ calc.genoprob.intensity = function(data, chr, founders, snps, output.dir = ".",
       founders$states = old.states
       # Write out the smoothed probabilities and the founder state means and 
       # variances.
+	  print(paste('calc.genoprob.intensity: chr =', curr.chr, ', num_snps =', nrow(hmm$prsmth)))
       write.results(prsmth = hmm$prsmth, 
                     theta.rho.means  = hmm$params$r.t.means, 
                     theta.rho.covars = hmm$params$r.t.covars, 
