@@ -27,6 +27,7 @@ calc.genoprob.intensity = function(data, chr, founders, snps, output.dir = ".",
     # Get SNPs for the current chromosome.
     cur.snps = snps[[which(names(snps) == curr.chr)]]
 	print(paste(nrow(cur.snps), "SNPs."))
+	stopifnot(!is.na(cur.snps$chr))
     # Read in the sample and founder data.
     d = NULL # d is the variable that is loaded in the load() statements below.
     chr.pattern = paste("chr", curr.chr, "\\.", sep = "")
