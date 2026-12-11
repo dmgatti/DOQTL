@@ -103,6 +103,7 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
         snps = snps[!is.na(snps$cM),1:4]
 	    snps = snps[!is.na(snps$chr),]
 		stopifnot(all(unique(snps$chr) == c(1:19, 'X')))
+		write.csv(snps, file = './snps_at_end_muga.csv', quote = FALSE)
       ### MegaMUGA ###
       } else if(array == "megamuga") {
         # Get the MUGA SNPs and subset them to keep the ones that we use for 
@@ -221,7 +222,6 @@ calc.genoprob = function(data, chr = "all", output.dir = ".", plot = TRUE,
     # Get the DO founders from the website.
     founders = read.muga.data(array = array, method = method)
     snps = founders$snps
-	write.csv(snps, file = './snps_at_end_muga.csv', quote = FALSE)
     ### MegaMUGA ###
     if(array == "megamuga") {
       # Keep only the collaborative cross SNPs.
